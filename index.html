@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Calcul PK A2</title>
+
+<style>
+  body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #f4f6f8;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+  }
+
+  .container {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 12px;
+    width: 420px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+  }
+
+  h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #2c3e50;
+  }
+
+  .field {
+    margin-bottom: 20px;
+  }
+
+  label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #34495e;
+  }
+
+  input {
+    width: 100%;
+    padding: 12px;
+    font-size: 16px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    outline: none;
+  }
+
+  .result {
+    background: #ecf0f1;
+    padding: 14px;
+    font-size: 18px;
+    border-radius: 8px;
+    text-align: center;
+    font-weight: bold;
+    color: #2c3e50;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h2>Calcul du PK A2</h2>
+
+  <div class="field">
+    <label>PK PROJET</label>
+    <input type="text" id="pkProjet">
+  </div>
+
+  <div class="field">
+    <label>PK A2</label>
+    <div class="result" id="pkA2">—</div>
+  </div>
+</div>
+
+<script>
+document.getElementById("pkProjet").addEventListener("input", calculerPkA2);
+
+function calculerPkA2() {
+  let input = document.getElementById("pkProjet").value;
+
+  // Convertir "+" en "." pour le calcul
+  let B1 = parseFloat(input.replace("+", "."));
+  let resultat = "";
+
+  if (isNaN(B1)) {
+    document.getElementById("pkA2").innerText = "—";
+    return;
+  }
+
+  if (B1 <= 185.33) {
+    resultat = B1 - 165.542 + 367.059;
+  } 
+  else if (B1 >= 187.003 && B1 <= 200.143) {
+    resultat = B1 - 165.542 + 367.059 - 1.673;
+  } 
+  else if (B1 > 200.143284 && B1 <= 213.480194) {
+    resultat = B1 - 165.542 + 367.059 - 1.673 + 0.143283999999994;
+  } 
+  else if (B1 > 215 && B1 <= 225.3) {
+    resultat = B1 - 165.542 + 367.059 - 1.673 + 0.143283999999994 - 1.51980599999999;
+  } 
+  else if (B1 > 225.430769) {
+    resultat = B1 - 165.542 + 367.059 - 1.673 + 0.143283999999994 - 1.51980599999999 - 0.130768999999987;
+  } 
+  else {
+    resultat = "";
+  }
+
+  if (resultat !== "") {
+    let sortie = resultat.toFixed(3).replace(".", "+");
+    document.getElementById("pkA2").innerText = sortie;
+  } else {
+    document.getElementById("pkA2").innerText = "—";
+  }
+}
+</script>
+
+</body>
+</html>
